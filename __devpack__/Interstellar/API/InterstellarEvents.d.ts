@@ -20,9 +20,19 @@ export declare abstract class CancelableEvent extends BaseEvent {
     cancelEvent(): void;
     isCanceled(): boolean;
 }
+/** Transport-agnostic handle on the game's socket (WebSocket or WebTransport, chosen by the game's wasm NetClient). */
+export interface InterstellarSocket {
+    send(data: Uint8Array): void;
+    readonly transport: string;
+}
+export interface SocketCloseInfo {
+    code: number;
+    reason: string;
+    wasClean: boolean;
+}
 export declare class SocketOpenEvent extends BaseEvent {
-    socket: WebSocket;
-    constructor(ws: WebSocket);
+    socket: InterstellarSocket;
+    constructor(ws: InterstellarSocket);
 }
 export declare class SocketMessageRecieveEvent extends CancelableEvent {
     message: any;
@@ -33,8 +43,8 @@ export declare class SocketMessageSendEvent extends CancelableEvent {
     constructor(m: any);
 }
 export declare class SocketCloseEvent extends BaseEvent {
-    socket: WebSocket;
-    constructor(ws: WebSocket);
+    close: SocketCloseInfo;
+    constructor(info: SocketCloseInfo);
 }
 export declare class ChatMessageRecieveEvent extends CancelableEvent {
     static parser: DOMParser;

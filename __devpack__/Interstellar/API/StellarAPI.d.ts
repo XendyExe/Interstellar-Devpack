@@ -101,8 +101,6 @@ export declare class InterstellarPacketAPI {
 }
 export type ShipState = {
     hex_code: string;
-    x: number;
-    y: number;
     world_id: number;
     ent_id: number;
     name: string;
@@ -175,7 +173,10 @@ export declare class InterstellarDrednotSettingsAPI {
     setEnableGriefingWarning(enabled: boolean): void;
 }
 declare class StellarAPI {
-    websocket: WebSocket | undefined;
+    websocket: {
+        send(data: Uint8Array): void;
+        readonly transport: string;
+    } | undefined;
     UI: InterstellarUIAPI;
     Input: InterstellarInputAPI;
     Game: InterstellarGameAPI;
@@ -225,7 +226,7 @@ declare class StellarAPI {
             handleMessageSend(message: any): any;
             socketclose(event: any): void;
             processMOTD(motd: string): string;
-            socketopen(websocket: WebSocket): void;
+            socketopen(clientSocket: any): void;
             joinShip(server: number | null, data: any): Promise<void>;
             onJoinShip(server: number | null, data: any): boolean;
             getPlayerPosition(): {

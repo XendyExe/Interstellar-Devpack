@@ -43,7 +43,7 @@ declare class Patcher {
     handleMessageSend(message: any): any;
     socketclose(event: any): void;
     processMOTD(motd: string): string;
-    socketopen(websocket: WebSocket): void;
+    socketopen(clientSocket: any): void;
     joinShip(server: number | null, data: any): Promise<void>;
     onJoinShip(server: number | null, data: any): boolean;
     getPlayerPosition(): {

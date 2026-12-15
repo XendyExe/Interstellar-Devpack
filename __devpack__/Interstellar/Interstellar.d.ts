@@ -56,7 +56,7 @@ declare class Interstellar {
         handleMessageSend(message: any): any;
         socketclose(event: any): void;
         processMOTD(motd: string): string;
-        socketopen(websocket: WebSocket): void;
+        socketopen(clientSocket: any): void;
         joinShip(server: number | null, data: any): Promise<void>;
         onJoinShip(server: number | null, data: any): boolean;
         getPlayerPosition(): {
@@ -85,7 +85,10 @@ declare class Interstellar {
     };
     settingsManager: InterstellarSettings;
     api: {
-        websocket: WebSocket | undefined;
+        websocket: {
+            send(data: Uint8Array): void;
+            readonly transport: string;
+        } | undefined;
         UI: {
             settingModels: Record<string, import("preact").VNode>;
             showPrompt(title: string, description: string, callback: Function): void;
